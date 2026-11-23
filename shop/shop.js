@@ -40,6 +40,12 @@ var PRODUCTS = {
     desc_en: '20 or more units with volume pricing. Contact us for a tailored proposal.',
     desc_es: '20 o más unidades con precio por volumen. Contáctenos para una propuesta personalizada.' }
 };
+// Pago con tarjeta (TPV Santander / Redsys a través de api.marexi.com, P52). El importe real lo calcula SIEMPRE
+// el servidor con su propio catálogo; esto es solo para enseñar el desglose antes de pagar y debe coincidir
+// con 'tienda' del config del servidor. ship_cents = envío por pack, sin IVA (null = aún no se vende en línea).
+var SHIP_CENTS = { 'PINGER-3': 1838, 'PINGER-5': null, 'PINGER-10': null };
+var VAT_PCT = 21;   // España peninsular y Baleares (único destino por ahora)
+var PAY_API = window.MAREXI_PAY_API || 'https://api.marexi.com/pago.php';
 var CURRENCY = 'EUR';
 var TYPE_LABEL = { unit: ['Unit', 'Unidad'] };
 
@@ -82,6 +88,15 @@ function totals(list) {
   var sum = 0, poa = false;
   list.forEach(function (x) { var p = PRODUCTS[x.sku]; if (p.price_cents == null) poa = true; else sum += p.price_cents * x.qty; });
   return { sum: sum, poa: poa, text: fmt(sum) + (poa ? T(' + items on request', ' + partidas bajo consulta') : '') };
+}
+// Desglose del pago: subtotal + envío + IVA (mismo cálculo que el servidor). online=false si algo no se puede pagar en línea.
+function payTotals(list) {
+  var sub = 0, ship = 0, online = true;
+  list.forEach(function (x) { var p = PRODUCTS[x.sku], s = SHIP_CENTS[x.sku];
+    if (p.price_cents == null || s == null) { online = false; return; }
+    sub += p.price_cents * x.qty; ship += s * x.qty; });
+  var vat = Math.round((sub + ship) * VAT_PCT / 100);
+  return { sub: sub, ship: ship, vat: vat, total: sub + ship + vat, online: online };
 }
 
 // ---------- catálogo ----------
@@ -152,8 +167,16 @@ function renderMini() {
   var r = '<table class="cart"><tbody>';
   list.forEach(function (x) { var p = PRODUCTS[x.sku], line = p.price_cents == null ? null : p.price_cents * x.qty;
     r += '<tr><td>' + esc(pName(p)) + ' × ' + x.qty + '</td><td class="num">' + (line == null ? T('on request', 'bajo consulta') : fmt(line)) + '</td></tr>'; });
-  box.innerHTML = r + '</tbody></table><div class="summary"><span>Subtotal</span><b>' + esc(totals(list).text) + '</b></div>' +
-    (ORDERS_OPEN ? '' : ordersClosedNotice(list));
+  var pt = payTotals(list);
+  if (!ORDERS_OPEN || !pt.online) {
+    if (f) f.style.display = 'none';
+    box.innerHTML = r + '</tbody></table><div class="summary"><span>Subtotal</span><b>' + esc(totals(list).text) + '</b></div>' + ordersClosedNotice(list);
+    return;
+  }
+  var row = function (a, b, strong) { return '<div class="summary"><span>' + a + '</span>' + (strong ? '<b>' + b + '</b>' : '<span>' + b + '</span>') + '</div>'; };
+  box.innerHTML = r + '</tbody></table>' + row('Subtotal', fmt(pt.sub)) +
+    row(T('Shipping (mainland Spain and Balearic Islands)', 'Envío (península y Baleares)'), fmt(pt.ship)) +
+    row(T('VAT ', 'IVA ') + VAT_PCT + ' %', fmt(pt.vat)) + row(T('Total to pay', 'Total a pagar'), fmt(pt.total), true);
 }
 // Aviso mientras los pedidos por la web están cerrados: el visitante escribe a info@ con su carrito ya redactado
 function ordersClosedNotice(list) {
@@ -211,20 +234,43 @@ function sendByEmail(kind, ref, subject, body, form) {
 function submitOrder(e) {
   e.preventDefault();
   if (!ORDERS_OPEN) return;   // pedidos cerrados: el formulario ni se muestra
-  var err = document.getElementById('err'); err.textContent = '';
-  if (!checkCommon(['name', 'company', 'email', 'country'], err)) return;
-  var list = items(); if (!list.length) { err.textContent = T('Your cart is empty.', 'Su carrito está vacío.'); return; }
-  var ref = newRef('PED');
-  var body = T('Order request', 'Solicitud de pedido') + ' ' + ref + '\n\n' +
-    list.map(function (x) { var p = PRODUCTS[x.sku], line = p.price_cents == null ? T('on request', 'bajo consulta') : fmt(p.price_cents * x.qty);
-      return '- ' + pName(p) + ' [' + x.sku + '] × ' + x.qty + ' — ' + line; }).join('\n') +
-    '\n\nSubtotal: ' + totals(list).text + ' ' + T('(excl. VAT & shipping)', '(sin IVA ni envío)') +
-    '\n' + T('Payment', 'Pago') + ': ' + T('Proforma / bank transfer', 'Proforma / transferencia') + '\n\n' +
-    lines([[T('Full name', 'Nombre'), val('name')], [T('Company', 'Empresa'), val('company')], [T('Email', 'Correo'), val('email')],
-      [T('Phone', 'Teléfono'), val('phone')], [T('Country', 'País'), val('country')], [T('VAT / tax ID', 'NIF / IVA'), val('vat')],
-      [T('Shipping address / notes', 'Dirección de envío / notas'), val('notes')]]) + '\n';
-  sendByEmail('order', ref, T('Order request', 'Solicitud de pedido') + ' ' + ref + ' — ' + val('company'), body, e.target);
+  payByCard(e.target);
 }
+// Pago con tarjeta: el servidor (api.marexi.com) calcula el importe, guarda el pedido y firma; el navegador
+// lleva al cliente a la página segura de Redsys. Los datos de la tarjeta nunca pasan por marexi.com.
+function payByCard(form) {
+  var err = document.getElementById('err'); err.textContent = '';
+  if (!checkCommon(['name', 'email', 'phone', 'address', 'cp', 'city', 'province'], err)) return;
+  if (!document.getElementById('terms').checked) { err.textContent = T('Please accept the terms of sale.', 'Acepte las condiciones de venta.'); return; }
+  if (!/^[0-9]{5}$/.test(val('cp'))) { err.textContent = T('Invalid postcode.', 'Código postal no válido.'); return; }
+  var list = items(); if (!list.length) { err.textContent = T('Your cart is empty.', 'Su carrito está vacío.'); return; }
+  var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+  var hp = form.querySelector('[name=website]');
+  var data = { items: list.map(function (x) { return { sku: x.sku, qty: x.qty }; }),
+    name: val('name'), company: val('company'), vat: val('vat'), email: val('email'), phone: val('phone'),
+    address: val('address'), cp: val('cp'), city: val('city'), province: val('province'), notes: val('notes'),
+    consent: true, terms: true, lang: isEs() ? 'es' : 'en', t: Math.round((Date.now() - PAGE_T0) / 1000), website: hp ? hp.value : '' };
+  fetch(PAY_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit' })
+    .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+    .then(function (x) {
+      if (!x.j || !x.j.ok || !x.j.url || !x.j.campos) throw x;
+      try { sessionStorage.setItem('marexi-shop-pay', x.j.pedido); } catch (e) {}
+      var f = document.createElement('form'); f.method = 'POST'; f.action = x.j.url;
+      ['Ds_SignatureVersion', 'Ds_MerchantParameters', 'Ds_Signature'].forEach(function (k) {
+        var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = x.j.campos[k]; f.appendChild(i); });
+      document.body.appendChild(f); f.submit();                          // a la página segura de Redsys
+    })
+    .catch(function (x) {
+      btn.disabled = false;
+      var e = x && x.j ? x.j.error : '';
+      err.textContent = e === 'cp' || (x && x.j && x.j.fields && x.j.fields.indexOf('cp') > -1)
+        ? T('We can only deliver to mainland Spain and the Balearic Islands for now. For other destinations, write to ', 'Por ahora solo entregamos en la península y Baleares. Para otros destinos, escriba a ') + SHOP_EMAIL + '.'
+        : x && x.s === 429 ? T('Too many attempts. Please try later or write to ', 'Demasiados intentos. Inténtelo más tarde o escriba a ') + SHOP_EMAIL + '.'
+        : x && x.s === 422 ? T('Please check the required fields *.', 'Revise los campos obligatorios *.')
+        : T('The payment could not be started. Please try again or write to ', 'No se ha podido iniciar el pago. Inténtelo de nuevo o escriba a ') + SHOP_EMAIL + '.';
+    });
+}
+var PAGE_T0 = Date.now();
 function submitQuote(e) {
   e.preventDefault();
   var err = document.getElementById('err'); err.textContent = '';
@@ -245,6 +291,27 @@ function selText(id) { var s = document.getElementById(id); return s && s.value 
 // ---------- página final ----------
 function renderDone() {
   var box = document.getElementById('doneBox'), d = null;
+  // Vuelta desde Redsys. Ojo: esta página NO confirma el pago (cualquiera puede escribir ?pago=ok);
+  // el pedido solo se da por pagado cuando Redsys avisa al servidor, que envía el correo de confirmación.
+  var pago = param('pago'), ped = param('pedido').replace(/[^0-9A-Z]/g, '').slice(0, 12);
+  if (pago === 'ok' || pago === 'ko') {
+    var back = '<div class="actions"><a class="btn ghost" href="' + base() + '/shop/">' + T('← Back to store', '← Volver a la tienda') + '</a></div>';
+    if (pago === 'ok') {
+      try { localStorage.removeItem('marexi-cart'); sessionStorage.removeItem('marexi-shop-pay'); } catch (e) {} cartBadge();
+      box.innerHTML = '<div class="mark">✓</div><h1>' + T('Thank you for your order', 'Gracias por su pedido') + '</h1>' +
+        (ped ? '<div class="ref">' + esc(ped) + '</div>' : '') +
+        '<p>' + T('Your payment has been processed. You will receive a confirmation email shortly; if it does not arrive, write to ',
+                  'Su pago se ha procesado. En breve recibirá un correo de confirmación; si no le llega, escriba a ') +
+        '<a href="mailto:' + SHOP_EMAIL + '">' + SHOP_EMAIL + '</a>.</p>' + back;
+    } else {
+      box.innerHTML = '<div class="mark">✕</div><h1>' + T('The payment was not completed', 'El pago no se ha completado') + '</h1>' +
+        '<p>' + T('No charge has been made. Your cart is still saved: you can try again or write to ',
+                  'No se ha realizado ningún cargo. Su carrito sigue guardado: puede intentarlo de nuevo o escribir a ') +
+        '<a href="mailto:' + SHOP_EMAIL + '">' + SHOP_EMAIL + '</a>.</p>' +
+        '<div class="actions"><a class="btn" href="' + base() + '/shop/checkout/">' + T('Try again', 'Intentarlo de nuevo') + '</a></div>' + back;
+    }
+    return;
+  }
   try { d = JSON.parse(sessionStorage.getItem('marexi-shop-last') || 'null'); } catch (e) {}
   if (!d) { box.innerHTML = '<p>' + T('There is no pending request.', 'No hay ninguna solicitud pendiente.') + '</p><div class="actions"><a class="btn ghost" href="' + base() + '/shop/">' + T('← Back to store', '← Volver a la tienda') + '</a></div>'; return; }
   if (d.kind === 'order') { try { localStorage.removeItem('marexi-cart'); } catch (e) {} cartBadge(); }

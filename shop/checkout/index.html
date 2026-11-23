@@ -35,31 +35,37 @@
     <div id="cartMini"></div>
     <form id="ordForm" novalidate style="margin-top:18px">
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <fieldset class="fs"><legend data-es="Datos de facturación">Billing details</legend>
+      <fieldset class="fs"><legend data-es="Datos de facturación y entrega">Billing and delivery details</legend>
         <div class="grid2">
-          <div class="field"><label class="k" for="name" data-es="Nombre &lt;span class='req'&gt;*&lt;/span&gt;">Full name <span class="req">*</span></label><input class="inp" id="name" autocomplete="name"></div>
-          <div class="field"><label class="k" for="company" data-es="Empresa &lt;span class='req'&gt;*&lt;/span&gt;">Company <span class="req">*</span></label><input class="inp" id="company" autocomplete="organization"></div>
+          <div class="field"><label class="k" for="name" data-es="Nombre y apellidos &lt;span class='req'&gt;*&lt;/span&gt;">Full name <span class="req">*</span></label><input class="inp" id="name" type="text" autocomplete="name"></div>
+          <div class="field"><label class="k" for="company" data-es="Empresa">Company</label><input class="inp" id="company" type="text" autocomplete="organization"></div>
+          <div class="field"><label class="k" for="vat" data-es="NIF / CIF">Tax ID (NIF)</label><input class="inp" id="vat" type="text"></div>
           <div class="field"><label class="k" for="email" data-es="Correo &lt;span class='req'&gt;*&lt;/span&gt;">Email <span class="req">*</span></label><input class="inp" id="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
-          <div class="field"><label class="k" for="phone" data-es="Teléfono">Phone</label><input class="inp" id="phone" type="tel" autocomplete="tel" placeholder="+34 …"></div>
-          <div class="field"><label class="k" for="country" data-es="País &lt;span class='req'&gt;*&lt;/span&gt;">Country <span class="req">*</span></label><select class="inp" id="country"><option value="España" data-es="España (península y Baleares)">Spain (mainland and Balearic Islands)</option></select>
-            <p class="small" data-es="Por ahora solo enviamos a España (península y Baleares). Para Canarias, Ceuta, Melilla u otros países, escríbanos a info@marexi.com.">For now we only ship to Spain (mainland and Balearic Islands). For the Canary Islands, Ceuta, Melilla or other countries, write to info@marexi.com.</p></div>
-          <div class="field"><label class="k" for="vat" data-es="NIF / IVA">VAT / tax ID</label><input class="inp" id="vat"></div>
-          <div class="field full"><label class="k" for="notes" data-es="Dirección de envío / notas">Shipping address / notes</label><textarea class="inp" id="notes"></textarea></div>
+          <div class="field"><label class="k" for="phone" data-es="Teléfono &lt;span class='req'&gt;*&lt;/span&gt;">Phone <span class="req">*</span></label><input class="inp" id="phone" type="tel" autocomplete="tel" placeholder="+34 …"></div>
+          <div class="field full"><label class="k" for="address" data-es="Dirección de entrega &lt;span class='req'&gt;*&lt;/span&gt;">Delivery address <span class="req">*</span></label><input class="inp" id="address" type="text" autocomplete="street-address"></div>
+          <div class="field"><label class="k" for="cp" data-es="Código postal &lt;span class='req'&gt;*&lt;/span&gt;">Postcode <span class="req">*</span></label><input class="inp" id="cp" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5"></div>
+          <div class="field"><label class="k" for="city" data-es="Localidad &lt;span class='req'&gt;*&lt;/span&gt;">Town / city <span class="req">*</span></label><input class="inp" id="city" type="text" autocomplete="address-level2"></div>
+          <div class="field"><label class="k" for="province" data-es="Provincia &lt;span class='req'&gt;*&lt;/span&gt;">Province <span class="req">*</span></label><input class="inp" id="province" type="text" autocomplete="address-level1"></div>
+          <div class="field"><label class="k" for="country" data-es="País">Country</label><select class="inp" id="country"><option value="España" data-es="España (península y Baleares)">Spain (mainland and Balearic Islands)</option></select></div>
+          <p class="small full" data-es="Por ahora solo enviamos a España (península y Baleares). Para Canarias, Ceuta, Melilla u otros países, escríbanos a info@marexi.com.">For now we only ship to Spain (mainland and Balearic Islands). For the Canary Islands, Ceuta, Melilla or other countries, write to info@marexi.com.</p>
+          <div class="field full"><label class="k" for="notes" data-es="Notas para la entrega">Delivery notes</label><textarea class="inp" id="notes"></textarea></div>
         </div>
       </fieldset>
       <fieldset class="fs"><legend data-es="Pago">Payment</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="pay" value="invoice" checked><span data-es="Proforma / transferencia">Proforma / bank transfer</span></label>
+          <label class="choice"><input type="radio" name="pay" value="card" checked><span data-es="Tarjeta (VISA, Mastercard): pago seguro en la página del banco">Card (VISA, Mastercard): secure payment on the bank's page</span></label>
         </div>
       </fieldset>
+      <label class="consent"><input type="checkbox" id="terms">
+        <span data-es="He leído y acepto las &lt;a href='/shop/terms/' target='_blank' rel='noopener'&gt;condiciones de venta&lt;/a&gt;. &lt;span class='req'&gt;*&lt;/span&gt;">I have read and accept the <a href="/shop/terms/" target="_blank" rel="noopener">terms of sale</a>. <span class="req">*</span></span></label>
       <label class="consent"><input type="checkbox" id="consent">
-        <span data-es="Autorizo a Marexi a usar estos datos para tramitar mi pedido. &lt;span class='req'&gt;*&lt;/span&gt;">I consent to Marexi using these details to process my order. <span class="req">*</span></span></label>
+        <span data-es="Autorizo a Marexi a usar estos datos para tramitar mi pedido (&lt;a href='/legal.html#privacy' target='_blank' rel='noopener'&gt;privacidad&lt;/a&gt;). &lt;span class='req'&gt;*&lt;/span&gt;">I consent to Marexi using these details to process my order (<a href="/legal.html#privacy" target="_blank" rel="noopener">privacy</a>). <span class="req">*</span></span></label>
       <div class="actions" style="margin-top:20px">
-        <button type="submit" class="btn" data-es="Enviar solicitud de pedido">Send order request</button>
+        <button type="submit" class="btn" data-es="Pagar con tarjeta">Pay by card</button>
         <a class="btn ghost" href="/shop/cart/" data-es="← Carrito">← Cart</a>
       </div>
       <div class="err" id="err" role="alert"></div>
-      <p class="small" data-es="Al enviar, su solicitud nos llega directamente y le responderemos por correo electrónico.">When you send, your request reaches us directly and we will reply by email.</p>
+      <p class="small" data-es="Al pulsar «Pagar con tarjeta» irá a la página segura del banco (Redsys). Los datos de su tarjeta no pasan por esta web.">When you click «Pay by card» you will go to the bank's secure page (Redsys). Your card details never pass through this website.</p>
     </form>
   </div>
 </main>

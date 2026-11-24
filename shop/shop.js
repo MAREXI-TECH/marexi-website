@@ -7,11 +7,10 @@
  * - Idioma: el de <html lang>. La versión /es/ la genera tools/build-es.mjs.
  */
 var SHOP_EMAIL = 'info@marexi.com';
-// Tienda oculta al público (23/11/2026, a petición de administración, P52) hasta que esté configurada como la
-// antigua: no hay enlaces a /shop/ en la web y cualquier página de la tienda lleva a la del Pinger®.
-// Para reabrirla: SHOP_PUBLIC = true, volver a poner los enlaces (ver el commit «Ocultar la tienda»),
-// quitar el noindex de shop/index.html, product y quote, y devolver /shop/ al sitemap.xml.
-var SHOP_PUBLIC = false;
+// Tienda abierta al público (P52), con pago con tarjeta (TPV Santander / Redsys, pasarela en api.marexi.com).
+// Para volver a ocultarla: SHOP_PUBLIC = false y ORDERS_OPEN = false, y quitar los enlaces (ver el commit
+// «Ocultar la tienda» del 23/11/2026).
+var SHOP_PUBLIC = true;
 // Solo para probar en local (localhost) con la pasarela de pruebas: localStorage 'marexi-shop-test' = '1'
 var SHOP_TEST = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && (function () { try { return localStorage.getItem('marexi-shop-test') === '1'; } catch (e) { return false; } })();
 if (SHOP_TEST) SHOP_PUBLIC = true;
@@ -19,10 +18,10 @@ if (!SHOP_PUBLIC) {
   location.replace((/^\/es\//.test(location.pathname) ? '/es' : '') +
     (/\/shop\/product\//.test(location.pathname) ? '/pinger/v2-3/' : '/pinger/'));
 }
-// Pedidos por la web: cerrados hasta que funcione el pago con tarjeta (TPV Santander / Redsys, P52).
-// Administración no quiere pedidos sin pagar (23/11/2026). Con false, la página de finalizar pedido
-// muestra el carrito y un aviso para comprar escribiendo a info@marexi.com, sin formulario.
-var ORDERS_OPEN = SHOP_TEST;
+// Pedidos por la web con pago con tarjeta (TPV Santander / Redsys, P52). Administración no quiere pedidos sin
+// pagar (23/11/2026): el pedido solo cuenta cuando Redsys confirma el pago. Con false, la página de finalizar
+// pedido muestra el carrito y un aviso para comprar escribiendo a info@marexi.com, sin formulario.
+var ORDERS_OPEN = true;
 var IMG_PINGER = '/pinger/pinger-device.webp';
 
 var PRODUCTS = {

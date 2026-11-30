@@ -1,0 +1,23 @@
+/* Estilos comunes de todas las páginas (antes los metía tools/build-es.mjs dentro de cada página; P19, 30/11/2026).
+   Cambiarlos aquí. El generador enlaza este archivo con ?v=<huella> para que el navegador recoja los cambios. */
+/* JUSTIFY */
+.mx-j{text-align:justify!important;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}.mx-jc{text-align-last:center}.mx-w{max-width:none!important}
+
+/* HEADER */
+header.nav{position:sticky;top:0;z-index:50}
+header.nav>.nav-inner{height:96px!important;max-width:1280px!important;margin:0 auto!important;padding:0 48px!important;box-sizing:border-box!important}
+header.nav .brand img{height:44px!important;width:auto!important;display:block}
+header.nav .lang{font-size:.78rem!important}header.nav .lang button{padding:5px 11px!important}
+header.nav .nav-links>a:not(.btn):not(.shop-nav-link),header.nav .navgroup-trigger,header.nav .navgroup-menu a,header.nav .back,header.nav .back-link,header.nav .storehome,header.nav .catmenu a,header.nav .cartlink{font-size:15px!important}
+@media(max-width:640px){header.nav>.nav-inner{height:auto!important;min-height:72px!important;padding:0 20px!important}header.nav .brand img{height:36px!important}}
+
+/* HERO */
+section.hero:not(:has(.hero-photo)){padding-top:84px!important;padding-bottom:56px!important}
+section.hero:not(:has(.hero-photo)) h1{font-size:clamp(2rem,5vw,3.1rem)!important;line-height:1.15!important;margin-bottom:16px!important}
+section.hero:not(:has(.hero-photo)) .wrap{max-width:1120px!important}
+section.hero .h1top{margin:0 0 16px!important}
+section.hero .hero-split,section.hero .hero-grid,section.hero .hsplit,section.hero>.wrap{align-items:start!important}
+@media(max-width:640px){section.hero:not(:has(.hero-photo)){padding-top:56px!important;padding-bottom:44px!important}}
+
+/* FORMS */
+@media(max-width:820px){input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select{font-size:16px!important}}

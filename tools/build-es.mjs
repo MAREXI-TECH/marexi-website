@@ -141,11 +141,16 @@ function ogTags(html, rel, url, lang) {
 
 // ---------- generar ----------
 let made = 0;
+// Páginas reales del sitio (las que llevan la analítica): se publican en /rutas-visitas.json para que el receptor
+// (api.marexi.com/v.php) cuente siempre estas y agrupe el resto, y nadie pueda llenar el informe de rutas inventadas (P75).
+const rutasVisitas = new Set();
+const anotar = (url, html) => { if (/<\/head>/i.test(html) && url !== '/404.html') rutasVisitas.add(url); };
 for (const rel of pages) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const enUrl = urlOf(rel);
   let en = fixBase(src);
-  if (!esPages.has(rel)) { fs.writeFileSync(path.join(OUT, rel), withJustify(ogTags(en, rel, enUrl, 'en'))); continue; }
+  if (!esPages.has(rel)) { anotar(enUrl, en); fs.writeFileSync(path.join(OUT, rel), withJustify(ogTags(en, rel, enUrl, 'en'))); continue; }
+  anotar(enUrl, en); anotar('/es' + enUrl, en);
   const esUrl = '/es' + enUrl;
   const dirUrl = enUrl.endsWith('/') ? enUrl : enUrl.replace(/[^/]*$/, '');
 
@@ -184,6 +189,8 @@ for (const rel of pages) {
   fs.writeFileSync(outFile, withJustify(ogTags(es, rel, esUrl, 'es')));
   made++;
 }
+
+fs.writeFileSync(path.join(OUT, 'rutas-visitas.json'), JSON.stringify([...rutasVisitas].sort()));
 
 // ---------- sitemap con las URLs /es/ ----------
 const smPath = path.join(OUT, 'sitemap.xml');

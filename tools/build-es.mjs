@@ -144,7 +144,9 @@ let made = 0;
 // Páginas reales del sitio (las que llevan la analítica): se publican en /rutas-visitas.json para que el receptor
 // (api.marexi.com/v.php) cuente siempre estas y agrupe el resto, y nadie pueda llenar el informe de rutas inventadas (P75).
 const rutasVisitas = new Set();
-const anotar = (url, html) => { if (/<\/head>/i.test(html) && url !== '/404.html') rutasVisitas.add(url); };
+// Nunca en la lista (es pública): la página 404 y las de uso interno que no deben darse a conocer.
+const NO_LISTAR = [/^\/404\.html$/, /^(\/es)?\/pinger\/metstrade\//];
+const anotar = (url, html) => { if (/<\/head>/i.test(html) && !NO_LISTAR.some(re => re.test(url))) rutasVisitas.add(url); };
 for (const rel of pages) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const enUrl = urlOf(rel);

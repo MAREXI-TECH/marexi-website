@@ -90,7 +90,10 @@ if(a==='left'||a==='start'||a==='justify')e.classList.add('mx-j','mx-w');else if
 
 // Estilos comunes (justificado, cabecera, hero y formularios) en assets/comun.css, enlazado con su huella (P19).
 const COMUN_V = createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', 'comun.css'))).digest('hex').slice(0, 8);
-const COMUN = `<link rel="stylesheet" href="/assets/comun.css?v=${COMUN_V}">`;
+// Analítica de visitas propia, sin cookies (P75): assets/v.js manda la vista a api.marexi.com/v.php.
+const VISITAS_V = createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', 'v.js'))).digest('hex').slice(0, 8);
+const COMUN = `<link rel="stylesheet" href="/assets/comun.css?v=${COMUN_V}">
+<script src="/assets/v.js?v=${VISITAS_V}" defer></script>`;
 const withJustify = html => /<\/head>/i.test(html) ? html.replace(/<\/head>/i, COMUN + '\n' + JUSTIFY + '\n</head>') : html;
 function bodyInject(html, extra) { const i = html.lastIndexOf('</body>'); return html.slice(0, i) + extra + '\n' + html.slice(i); }
 

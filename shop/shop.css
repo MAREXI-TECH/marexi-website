@@ -122,3 +122,5 @@ footer{margin-top:auto;border-top:1px solid var(--line);padding:26px 0;color:var
 
 /* mapa del sitio en el pie (igual que la portada) */
 .foot-sitemap{max-width:var(--maxw);margin:0 auto 22px;padding:0 24px 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}.foot-sitemap h6{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}.foot-sitemap a{display:block;color:var(--faint);font-size:.83rem;margin-bottom:7px;text-decoration:none;transition:.15s}.foot-sitemap a:hover{color:var(--ink)}@media(max-width:640px){.foot-sitemap{grid-template-columns:1fr 1fr}}
+.inp.bad{border-color:#ff6b6b;box-shadow:0 0 0 2px rgba(255,107,107,.25)}
+.terms{line-height:1.6}.terms h2{font-size:1.15rem;margin:26px 0 8px}.terms h2:first-child{margin-top:0}.terms p{margin:0 0 10px;text-align:left}

@@ -14,6 +14,7 @@
 // Las páginas de origen NO se modifican: se sigue editando el HTML en inglés con su data-es="…".
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const outArg = process.argv.indexOf('--out');
@@ -75,30 +76,25 @@ function headInject(html, extra) { return html.replace(/<head>/i, '<head>\n' + e
 // si una palabra no cabe, salta entera a la línea siguiente);
 // los centrados de varias líneas → justificados con la última línea centrada. Los alineados a la izquierda
 // ocupan además todo el ancho de su contenedor (sin max-width), para no dejar hueco a la derecha. Se excluyen menús, botones y textos cortos.
-const JUSTIFY = `<style>.mx-j{text-align:justify!important;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal;word-break:normal}.mx-jc{text-align-last:center}.mx-w{max-width:none!important}</style>
-<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('p,li,dd,blockquote').forEach(function(e){
+const JUSTIFY = `<script>document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('p,li,dd,blockquote').forEach(function(e){
 if(e.closest('nav,header,footer,button,.chips,.chip,.facts,.pfacts,.lang'))return;var t=(e.textContent||'').trim();if(t.length<90)return;
 var cs=getComputedStyle(e);if(cs.display.indexOf('flex')>-1||cs.display.indexOf('inline')>-1)return;var a=cs.textAlign;
 if(a==='left'||a==='start'||a==='justify')e.classList.add('mx-j','mx-w');else if(a==='center')e.classList.add('mx-j','mx-jc');});});</script>`;
 // Cabecera/menú con las mismas medidas en todas las páginas (alto, ancho, márgenes, logo y tamaño de los enlaces).
-const HEADER = `<style>header.nav{position:sticky;top:0;z-index:50}
-header.nav>.nav-inner{height:96px!important;max-width:1280px!important;margin:0 auto!important;padding:0 48px!important;box-sizing:border-box!important}
-header.nav .brand img{height:44px!important;width:auto!important;display:block}
-header.nav .lang{font-size:.78rem!important}header.nav .lang button{padding:5px 11px!important}
-header.nav .nav-links>a:not(.btn):not(.shop-nav-link),header.nav .navgroup-trigger,header.nav .navgroup-menu a,header.nav .back,header.nav .back-link,header.nav .storehome,header.nav .catmenu a,header.nav .cartlink{font-size:15px!important}
-@media(max-width:640px){header.nav>.nav-inner{height:auto!important;min-height:72px!important;padding:0 20px!important}header.nav .brand img{height:36px!important}}</style>`;
+
 // Panel superior (hero) uniforme en todas las páginas interiores: mismo margen superior/inferior, mismo tamaño de h1
 // y contenido de los heros a dos columnas alineado arriba (la portada, con .hero-photo, no se toca).
-const HERO = `<style>section.hero:not(:has(.hero-photo)){padding-top:84px!important;padding-bottom:56px!important}
-section.hero:not(:has(.hero-photo)) h1{font-size:clamp(2rem,5vw,3.1rem)!important;line-height:1.15!important;margin-bottom:16px!important}
-section.hero:not(:has(.hero-photo)) .wrap{max-width:1120px!important}
-section.hero .h1top{margin:0 0 16px!important}
-section.hero .hero-split,section.hero .hero-grid,section.hero .hsplit,section.hero>.wrap{align-items:start!important}
-@media(max-width:640px){section.hero:not(:has(.hero-photo)){padding-top:56px!important;padding-bottom:44px!important}}</style>`;
+
 // Campos de formulario a 16 px en móvil y tableta: por debajo de 16 px, Safari en iPhone amplía la pantalla al tocarlos.
 // En escritorio no cambia nada.
-const FORMS = `<style>@media(max-width:820px){input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select{font-size:16px!important}}</style>`;
-const withJustify = html => /<\/head>/i.test(html) ? html.replace(/<\/head>/i, JUSTIFY + '\n' + HEADER + '\n' + HERO + '\n' + FORMS + '\n</head>') : html;
+
+// Estilos comunes (justificado, cabecera, hero y formularios) en assets/comun.css, enlazado con su huella (P19).
+const COMUN_V = createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', 'comun.css'))).digest('hex').slice(0, 8);
+// Analítica de visitas propia, sin cookies (P75): assets/v.js manda la vista a api.marexi.com/v.php.
+const VISITAS_V = createHash('md5').update(fs.readFileSync(path.join(ROOT, 'assets', 'v.js'))).digest('hex').slice(0, 8);
+const COMUN = `<link rel="stylesheet" href="/assets/comun.css?v=${COMUN_V}">
+<script src="/assets/v.js?v=${VISITAS_V}" defer></script>`;
+const withJustify = html => /<\/head>/i.test(html) ? html.replace(/<\/head>/i, COMUN + '\n' + JUSTIFY + '\n</head>') : html;
 function bodyInject(html, extra) { const i = html.lastIndexOf('</body>'); return html.slice(0, i) + extra + '\n' + html.slice(i); }
 
 function langScripts(lang, enUrl, esUrl) {
@@ -145,11 +141,18 @@ function ogTags(html, rel, url, lang) {
 
 // ---------- generar ----------
 let made = 0;
+// Páginas reales del sitio (las que llevan la analítica): se publican en /rutas-visitas.json para que el receptor
+// (api.marexi.com/v.php) cuente siempre estas y agrupe el resto, y nadie pueda llenar el informe de rutas inventadas (P75).
+const rutasVisitas = new Set();
+// Nunca en la lista (es pública): la página 404 y las de uso interno que no deben darse a conocer.
+const NO_LISTAR = [/^\/404\.html$/, /^(\/es)?\/pinger\/metstrade\//];
+const anotar = (url, html) => { if (/<\/head>/i.test(html) && !NO_LISTAR.some(re => re.test(url))) rutasVisitas.add(url); };
 for (const rel of pages) {
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const enUrl = urlOf(rel);
   let en = fixBase(src);
-  if (!esPages.has(rel)) { fs.writeFileSync(path.join(OUT, rel), withJustify(ogTags(en, rel, enUrl, 'en'))); continue; }
+  if (!esPages.has(rel)) { anotar(enUrl, en); fs.writeFileSync(path.join(OUT, rel), withJustify(ogTags(en, rel, enUrl, 'en'))); continue; }
+  anotar(enUrl, en); anotar('/es' + enUrl, en);
   const esUrl = '/es' + enUrl;
   const dirUrl = enUrl.endsWith('/') ? enUrl : enUrl.replace(/[^/]*$/, '');
 
@@ -188,6 +191,8 @@ for (const rel of pages) {
   fs.writeFileSync(outFile, withJustify(ogTags(es, rel, esUrl, 'es')));
   made++;
 }
+
+fs.writeFileSync(path.join(OUT, 'rutas-visitas.json'), JSON.stringify([...rutasVisitas].sort()));
 
 // ---------- sitemap con las URLs /es/ ----------
 const smPath = path.join(OUT, 'sitemap.xml');

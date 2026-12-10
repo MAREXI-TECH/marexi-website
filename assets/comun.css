@@ -25,7 +25,7 @@ section.hero .hero-split,section.hero .hero-grid,section.hero .hsplit,section.he
 /* ── Vídeos de las máquinas (P125): tarjeta con portada y visor inmersivo (assets/video-visor.js) ── */
 .vv-card{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:16px;overflow:hidden;
   background:#000;cursor:pointer;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);font:inherit;color:#fff;text-align:left}
-.vv-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.82;transition:opacity .2s,transform .4s}
+.vv-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;opacity:.82;transition:opacity .2s,transform .4s}
 .vv-card:hover img,.vv-card:focus-visible img{opacity:1;transform:scale(1.02)}
 .vv-card .vv-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
   background:rgba(10,20,35,.62);border:2px solid rgba(255,255,255,.85);backdrop-filter:blur(4px)}
@@ -42,7 +42,7 @@ section.hero .hero-split,section.hero .hero-grid,section.hero .hsplit,section.he
 .vv-visor video{width:100%;max-height:calc(94vh - 60px);background:#000;border-radius:12px}
 html.vv-abierto{overflow:hidden}
 .vv-visor video::cue{background:rgba(0,0,0,.72);color:#fff;font-size:clamp(14px,2.2vw,22px);line-height:1.35}
-#video.vv-seccion{padding:56px 0 64px}
-#video.vv-seccion .vv-card{max-width:1100px;margin:24px auto 0}
+#video.vv-seccion{padding:44px 0 52px;text-align:center}
+#video.vv-seccion .vv-card{max-width:560px;margin:20px auto 0}
 @media (max-width:640px){#video.vv-seccion{padding:36px 0 44px}#video.vv-seccion .vv-card{border-radius:12px;margin-top:16px}.vv-card .vv-play{width:60px;height:60px;margin:-30px 0 0 -30px}.vv-card .vv-play::after{left:23px;top:16px;border-width:13px 0 13px 21px}.vv-visor{padding:2vh 2vw}}
 @keyframes vvIn{from{opacity:0}to{opacity:1}}

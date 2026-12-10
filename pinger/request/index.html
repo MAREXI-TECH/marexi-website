@@ -263,37 +263,40 @@
   function t(k){ return (document.documentElement.lang==='es'?T.es:T.en)[k]; }
 
   function val(id){ var e=document.getElementById(id); return e? e.value.trim() : ''; }
-  function drivers(){ return Array.prototype.slice.call(document.querySelectorAll('input[name=driver]:checked')).map(function(c){return c.value;}); }
-  function reqtype(){ var r=document.querySelector('input[name=reqtype]:checked'); return r?r.value:''; }
+  function txt(c){ var sp=c.parentNode.querySelector('span'); return sp? sp.textContent.trim() : c.value; }
+  function drivers(){ return Array.prototype.slice.call(document.querySelectorAll('input[name=driver]:checked')).map(txt); }
+  function reqtype(){ var r=document.querySelector('input[name=reqtype]:checked'); return r?txt(r):''; }
 
   function buildSummary(){
-    var d = drivers();
+    var d = drivers(), es = document.documentElement.lang==='es';
+    var K = es ? ['Consulta sobre el Pinger','Tipo de solicitud','Contacto','Nombre:   ','Empresa:  ','Cargo:    ','Correo:   ','Teléfono: ','País:     ','Operación','Sector:   ','Escala:   ','Especie / zona: ','Motivos:  ','Detalles','Plazo:    ','Ref. de proyecto: ','Mensaje:','Enviado desde marexi.com/es/pinger/request']
+               : ['Pinger enquiry','Request type','Contact','Name:     ','Company:  ','Role:     ','Email:    ','Phone:    ','Country:  ','Operation','Sector:   ','Scale:    ','Species / area: ','Drivers:  ','Details','Timeline: ','Project ref: ','Message:','Sent from marexi.com/pinger/request'];
     var L = [
-      'Pinger enquiry',
+      K[0],
       '',
-      'Request type: ' + reqtype(),
+      K[1] + ': ' + reqtype(),
       '',
-      '— Contact —',
-      'Name:     ' + val('name'),
-      'Company:  ' + val('company'),
-      'Role:     ' + val('role'),
-      'Email:    ' + val('email'),
-      'Phone:    ' + val('phone'),
-      'Country:  ' + val('country'),
+      '— ' + K[2] + ' —',
+      K[3] + val('name'),
+      K[4] + val('company'),
+      K[5] + val('role'),
+      K[6] + val('email'),
+      K[7] + val('phone'),
+      K[8] + val('country'),
       '',
-      '— Operation —',
-      'Sector:   ' + val('sector'),
-      'Scale:    ' + val('scale'),
-      'Species / area: ' + val('area'),
-      'Drivers:  ' + (d.length? d.join(', ') : '—'),
+      '— ' + K[9] + ' —',
+      K[10] + val('sector'),
+      K[11] + val('scale'),
+      K[12] + val('area'),
+      K[13] + (d.length? d.join(', ') : '—'),
       '',
-      '— Details —',
-      'Timeline: ' + val('timeline'),
-      'Project ref: ' + val('ref'),
-      'Message:',
+      '— ' + K[14] + ' —',
+      K[15] + val('timeline'),
+      K[16] + val('ref'),
+      K[17],
       (val('message') || '—'),
       '',
-      '— Sent from marexi.com/pinger/request —'
+      '— ' + K[18] + ' —'
     ];
     return L.join('\n');
   }

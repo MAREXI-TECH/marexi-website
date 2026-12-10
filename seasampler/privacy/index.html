@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Aplicación SeaSampler — Política de privacidad · Marexi">SeaSampler app — Privacy Policy · Marexi</title>
+<meta name="description" content="Privacy policy of the SeaSampler mobile app: what data it handles, why, who can see it and how to exercise your rights.">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<style>
+  :root{
+    --navy:#081627; --navy2:#0c2036; --surface:#102b47; --surface2:#14314f; --line:#1e415f;
+    --ink:#eef4fb; --muted:#9fb4cc; --faint:#6f88a3;
+    --accent:#ff6a4d; --accent-soft:#ff8b74; --cyan:#37c6c9;
+    --maxw:860px; --radius:12px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--navy);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;width:100%}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(6,15,29,.85);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(55,198,201,.1)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:96px;max-width:1280px;margin:0 auto;padding:0 48px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--ink);text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:26px;height:26px;flex:0 0 auto}
+  .nav-right{display:flex;align-items:center;gap:18px}
+  .back-link{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .back-link:hover{color:var(--ink);text-decoration:none}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.78rem;font-weight:600}
+  .lang button{background:none;border:0;color:var(--muted);padding:5px 11px;cursor:pointer;transition:.2s}
+  .lang button.on{background:var(--accent);color:#0a1524}
+
+  /* TABS */
+  .tabs-bar{position:sticky;top:64px;z-index:40;background:var(--navy2);border-bottom:1px solid var(--line)}
+  .tabs{display:flex;max-width:var(--maxw);margin:0 auto;padding:0 24px;overflow-x:auto;gap:2px}
+  .tabs button{background:none;border:0;color:var(--muted);padding:14px 18px;font-size:.88rem;font-weight:600;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:.15s;margin-bottom:-1px}
+  .tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+  .tabs button:hover:not(.on){color:var(--ink)}
+
+  /* CONTENT */
+  main{flex:1;padding:40px 0 80px}
+  .legal-section{display:none}
+  .legal-section.active{display:block}
+
+  .section-header{padding:28px 0 24px;border-bottom:1px solid var(--line);margin-bottom:28px}
+  .section-header h1,.section-header h2{font-size:1.7rem;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+  .section-header .meta{font-size:.82rem;color:var(--faint)}
+
+  .legal-body h2{font-size:1rem;font-weight:700;margin:28px 0 10px;color:var(--ink)}
+  .legal-body p{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .legal-body ul{color:var(--muted);font-size:.9rem;padding-left:20px;margin-bottom:12px}
+  .legal-body ul li{margin-bottom:8px;line-height:1.6}
+  .legal-body strong{color:var(--ink)}
+  .legal-body a{color:var(--cyan)}
+  .legal-body .info-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:0 0 16px}
+  .legal-body .info-box p{margin:0;font-size:.88rem}
+  .legal-body .info-box p+p{margin-top:6px}
+  .legal-body .note{color:var(--accent-soft);font-size:.82rem;font-style:italic;margin-top:4px}
+  .legal-body .updated{font-size:.8rem;color:var(--faint);margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+
+  /* FOOTER */
+  footer{background:var(--navy2);border-top:1px solid var(--line);padding:20px 0}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.78rem;color:var(--faint)}
+  .foot-bottom a{color:var(--faint)}
+  .foot-bottom a:hover{color:var(--ink)}
+
+/* mapa del sitio en el pie (igual que la portada) */
+.foot-sitemap{max-width:var(--maxw);margin:0 auto 22px;padding:0 24px 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}.foot-sitemap h6{font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}.foot-sitemap a{display:block;color:var(--faint);font-size:.83rem;margin-bottom:7px;text-decoration:none;transition:.15s}.foot-sitemap a:hover{color:var(--ink)}@media(max-width:640px){.foot-sitemap{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img width="200" height="80" src="/logo_marexi_light.png" alt="Marexi" style="height:44px;width:auto;display:block;"></a>
+    <div class="nav-right">
+      <a class="back-link" href="/seasampler/">← <span data-es="Volver a SeaSampler">Back to SeaSampler</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+        <button id="btn-es" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="legal-section active">
+      <div class="section-header">
+        <h1 data-es="Política de privacidad de la aplicación SeaSampler">SeaSampler app — Privacy Policy</h1>
+        <p class="meta" data-es="Conforme al Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD)">In accordance with Regulation (EU) 2016/679 (GDPR) and Organic Law 3/2018 (LOPDGDD)</p>
+      </div>
+      <div class="legal-body">
+        <p data-es="Esta política explica cómo trata los datos personales la aplicación móvil &lt;strong&gt;SeaSampler&lt;/strong&gt; (Android e iOS). La aplicación se conecta con el sensor de buceo SeaSampler, muestra los datos que registra en cada inmersión y, si usted lo decide, envía la inmersión al portal de SeaSampler para que pueda utilizarse en investigación marina.">This policy explains how the <strong>SeaSampler</strong> mobile app (Android and iOS) handles personal data. The app connects to the SeaSampler diving sensor, shows the data it records during each dive and, if you choose to, sends the dive to the SeaSampler portal so that it can be used for marine research.</p>
+        <h2 data-es="1. Responsable del tratamiento" aria-level="2">1. Data controller</h2>
+        <div class="info-box">
+          <p><strong data-es="Responsable:">Controller:</strong> Tecnología Marina Ximo, S.L.</p>
+          <p><strong>CIF:</strong> B36944999</p>
+          <p><strong data-es="Dirección:">Address:</strong> Jacinto Benavente, 22, Planta 2 — E-36202 Vigo (Pontevedra), España</p>
+          <p><strong data-es="Contacto:">Contact:</strong> <a href="mailto:info@marexi.com">info@marexi.com</a></p>
+        </div>
+        <h2 data-es="2. Qué hace la aplicación sin cuenta" aria-level="2">2. What the app does without an account</h2>
+        <p data-es="Puede usar la aplicación sin iniciar sesión: busca el sensor por Bluetooth, descarga sus lecturas (hora, temperatura y presión/profundidad) y las muestra en el teléfono. En ese caso los datos se quedan en su dispositivo y no se envían a Marexi. También puede exportar una inmersión como archivo CSV, que se guarda en su teléfono y solo se comparte si usted decide compartirlo.">You can use the app without signing in: it finds the sensor over Bluetooth, downloads its readings (time, temperature and pressure/depth) and shows them on the phone. In that case the data stays on your device and is not sent to Marexi. You can also export a dive as a CSV file, which is saved on your phone and shared only if you choose to share it.</p>
+        <h2 data-es="3. Datos que se tratan cuando envía una inmersión" aria-level="2">3. Data processed when you send a dive</h2>
+        <p data-es="Enviar una inmersión al portal de SeaSampler es opcional y siempre lo hace usted desde la aplicación. Para ello necesita una cuenta de usuario de SeaSampler, que crea Marexi (la aplicación no permite registrarse por cuenta propia). Se tratan los siguientes datos:">Sending a dive to the SeaSampler portal is optional and is always done by you, from the app. It requires a SeaSampler user account, which is created by Marexi (the app has no self-registration). The following data is processed:</p>
+        <ul>
+          <li><strong data-es="Cuenta —">Account —</strong> <span data-es="su nombre de usuario y su contraseña, que se envían cifrados (HTTPS) solo para iniciar sesión. La contraseña no se guarda en el teléfono: tras iniciar sesión, la aplicación conserva en el dispositivo un código de acceso, su identificador de usuario y su nombre de usuario. La cuenta no incluye su nombre real ni su correo electrónico.">your user name and password, which are sent encrypted (HTTPS) only to sign in. The password is not stored on the phone: after signing in, the app keeps an access token, your user ID and your user name on the device. The account does not include your real name or your email address.</span></li>
+          <li><strong data-es="Inmersión —">Dive —</strong> <span data-es="el nombre que le dé, las notas que escriba, la fecha y hora de inicio y fin, la zona horaria, las lecturas del sensor (temperatura y presión/profundidad) y el lugar de la inmersión.">the name you give it, the notes you write, the start and end date and time, the time zone, the sensor readings (temperature and pressure/depth) and the dive site.</span></li>
+          <li><strong data-es="Lugar de la inmersión —">Dive site —</strong> <span data-es="las coordenadas que usted escribe o elige en un mapa. La aplicación no las obtiene de la ubicación de su teléfono.">the coordinates that you type in or pick on a map. The app does not take them from your phone's location.</span></li>
+          <li><strong data-es="Sensor —">Sensor —</strong> <span data-es="el identificador del sensor utilizado (su nombre y su dirección Bluetooth), su nivel de batería y su configuración de registro.">the identifier of the sensor used (its name and Bluetooth address), its battery level and its recording settings.</span></li>
+        </ul>
+        <p data-es="La aplicación no recoge la ubicación de su teléfono, sus contactos, sus fotos ni ningún otro contenido de su dispositivo. No contiene publicidad ni herramientas de analítica o de seguimiento.">The app does not collect your phone's location, contacts, photos or any other content on your device. It does not contain advertising, analytics or tracking tools.</p>
+        <h2 data-es="4. Permisos del teléfono" aria-level="2">4. Phone permissions</h2>
+        <ul>
+          <li><strong data-es="Bluetooth —">Bluetooth —</strong> <span data-es="para buscar el sensor SeaSampler y conectarse con él.">to find and connect to the SeaSampler sensor.</span></li>
+          <li><strong data-es="Ubicación (solo Android 11 o anterior) —">Location (Android 11 and earlier only) —</strong> <span data-es="esas versiones de Android la exigen para buscar dispositivos Bluetooth. La aplicación no la usa para saber dónde está usted.">those Android versions require it to scan for Bluetooth devices. The app does not use it to find out where you are.</span></li>
+          <li><strong data-es="Notificaciones —">Notifications —</strong> <span data-es="para avisarle cuando se ha exportado un archivo CSV.">to tell you when a CSV file has been exported.</span></li>
+          <li><strong data-es="Internet —">Internet —</strong> <span data-es="para iniciar sesión, enviar inmersiones y cargar el mapa.">to sign in, send dives and load the map.</span></li>
+        </ul>
+        <h2 data-es="5. Finalidades y base jurídica" aria-level="2">5. Purposes and legal basis</h2>
+        <p data-es="Los datos se usan para prestar el servicio que usted solicita: guardar sus inmersiones en su cuenta de SeaSampler, mostrárselas en la aplicación y en el portal, y ponerlas a disposición del proyecto o grupo de investigación al que pertenezca su cuenta. La base jurídica es la prestación del servicio que usted solicita al usar su cuenta y enviar una inmersión (art. 6.1.b RGPD).">The data is used to provide the service you request: to store your dives in your SeaSampler account, show them to you in the app and the portal, and make them available to the research project or group your account belongs to. The legal basis is the performance of the service you request when you use your account and send a dive (Art. 6(1)(b) GDPR).</p>
+        <h2 data-es="6. Quién puede ver sus inmersiones" aria-level="2">6. Who can see your dives</h2>
+        <p data-es="Sus inmersiones las puede ver usted, los responsables del grupo de investigación al que pertenezca su cuenta (si lo hay) y el personal de Marexi que mantiene el servicio. No se venden ni se ceden a otros terceros, salvo obligación legal. El servidor de SeaSampler está alojado en Arsys Internet, S.L.U. (España), que actúa como encargado del tratamiento conforme al art. 28 RGPD; los datos se guardan en España.">Your dives can be seen by you, by the managers of the research group your account belongs to (if any) and by the Marexi staff who maintain the service. They are not sold or disclosed to other third parties, except where required by law. The SeaSampler server is hosted by Arsys Internet, S.L.U. (Spain), which acts as a processor in accordance with Art. 28 GDPR; the data is stored in Spain.</p>
+        <h2 data-es="7. Servicios de terceros" aria-level="2">7. Third-party services</h2>
+        <p data-es="El mapa que se usa para elegir el lugar de la inmersión se carga desde OpenStreetMap (OpenStreetMap Foundation, Reino Unido). Como con cualquier página web, su teléfono le envía su dirección IP y la identificación de la aplicación al descargar las imágenes del mapa. A OpenStreetMap no se le envía ningún dato de la cuenta ni de las inmersiones. El Reino Unido cuenta con una decisión de adecuación de la Comisión Europea.">The map used to pick the dive site is loaded from OpenStreetMap (OpenStreetMap Foundation, United Kingdom). As with any website, your phone sends it your IP address and the app identification when it downloads the map tiles. No account data or dive data is sent to OpenStreetMap. The United Kingdom has an adequacy decision from the European Commission.</p>
+        <h2 data-es="8. Conservación" aria-level="2">8. Retention</h2>
+        <p data-es="Sus inmersiones se conservan mientras su cuenta esté activa. Cuando borra una inmersión desde la aplicación o el portal, deja de mostrarse a todos. Para que se eliminen definitivamente su cuenta o sus inmersiones, escriba a &lt;a href=&quot;mailto:info@marexi.com&quot;&gt;info@marexi.com&lt;/a&gt;.">Your dives are kept while your account is active. When you delete a dive from the app or the portal, it is no longer shown to anyone. To have your account or your dives erased permanently, write to <a href="mailto:info@marexi.com">info@marexi.com</a>.</p>
+        <h2 data-es="9. Seguridad" aria-level="2">9. Security</h2>
+        <p data-es="Toda la comunicación entre la aplicación y el servidor de SeaSampler va cifrada (HTTPS), y cada cuenta solo puede acceder a sus propias inmersiones y, en el caso de los responsables de grupo, a las de su grupo.">All communication between the app and the SeaSampler server is encrypted (HTTPS), and each account can only access its own dives and, for group managers, those of their group.</p>
+        <h2 data-es="10. Sus derechos" aria-level="2">10. Your rights</h2>
+        <p data-es="Puede ejercer sus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a &lt;a href=&quot;mailto:info@marexi.com&quot;&gt;info@marexi.com&lt;/a&gt;. También tiene derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (&lt;a href=&quot;https://www.aepd.es&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;www.aepd.es&lt;/a&gt;).">You can exercise your rights of access, rectification, erasure, restriction, portability and objection by writing to <a href="mailto:info@marexi.com">info@marexi.com</a>. You also have the right to lodge a complaint with the Spanish Data Protection Agency (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).</p>
+        <h2 data-es="11. Cambios" aria-level="2">11. Changes</h2>
+        <p data-es="Si la aplicación empieza a tratar los datos de otra forma, esta política se actualizará antes de publicar esa versión. La versión vigente está siempre disponible en esta dirección.">If the app starts handling data in a different way, this policy will be updated before that version is published. The current version is always available at this address.</p>
+        <p class="updated" data-es="Última actualización: diciembre de 2026">Last updated: December 2026</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <nav class="foot-sitemap" aria-label="Site map">
+    <div class="sm-col"><h6 data-es="Productos" aria-level="2">Products</h6><a href="/pinger/">Pinger®</a><a href="/anisakischeck/">Anisakischeck®</a><a href="/tunascan/">Tunascan®</a><a href="/aquadef/">Aquadef®</a><a href="/tedepad/">Tedepad®</a><a href="/shop/" data-es="Tienda">Store</a></div>
+    <div class="sm-col"><h6 data-es="Ensayos" aria-level="2">Testing</h6><a href="/acoustic-tank/" data-es="Piscina acústica">Acoustic water tank</a><a href="/cylinder/" data-es="Cilindro de presión">Pressure cylinder</a><a href="/usv-victoria/">USV Victoria</a></div>
+    <div class="sm-col"><h6 data-es="Empresa" aria-level="2">Company</h6><a href="/experience/" data-es="Experiencia y proyectos">Experience &amp; projects</a><a href="/clients/" data-es="Clientes">Clients</a><a href="/certifications/" data-es="Certificaciones">Certifications</a><a href="/funding/" data-es="Ayudas públicas">Public funding</a></div>
+  </nav>
+  <div class="wrap">
+    <div class="foot-bottom">
+      <div>© 2026 Marexi · Tecnología Marina Ximo, S.L. · CIF B36944999</div>
+      <div><a href="/legal.html" data-es="Aviso legal de la web">Website legal notice</a> · <a href="/seasampler/" data-es="← Volver a SeaSampler">← Back to SeaSampler</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es]').forEach(function(el){
+      if(!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
+      el.innerHTML = el.getAttribute(lang === 'es' ? 'data-es' : 'data-en');
+    });
+    document.getElementById('btn-en').classList.toggle('on', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('on', lang === 'es');
+    try{ localStorage.setItem('marexi-lang', lang); }catch(e){}
+  }
+
+  (function(){
+    var saved; try{ saved = localStorage.getItem('marexi-lang'); }catch(e){}
+    if(saved === 'es') setLang('es');
+  })();
+</script>
+</body>
+</html>

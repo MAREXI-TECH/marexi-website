@@ -129,6 +129,21 @@
   .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
   .grid .card-img{height:auto;aspect-ratio:5/2}
   .grid .card-img img{object-fit:contain}
+  .du-intro{color:var(--muted);margin:0 0 20px;max-width:760px}
+  .du-medios{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.du-medios{grid-template-columns:1fr}}
+  .du-medio{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+  .du-medio:hover{border-color:var(--violet);transform:translateY(-2px)}
+  .du-foto{aspect-ratio:16/9;overflow:hidden;background:var(--surface2)}
+  .du-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .du-foto.du-contain img{object-fit:contain;padding:14px 0}
+  .du-txt{padding:18px 22px 20px}
+  .du-txt h4{margin:0 0 8px;font-size:1.05rem}
+  .du-txt p{color:var(--muted);margin:0 0 10px;line-height:1.55}
+  .du-txt .du-link{margin-top:0}
+  .du-prod{display:flex;align-items:center;gap:14px;margin-top:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--violet);font-weight:600;font-size:.9rem;text-decoration:none;line-height:1.35}
+  .du-prod:hover{border-color:var(--violet)}
+  .du-prod img{width:110px;height:auto;flex:none}
   .du-link{display:block;margin-top:10px;color:var(--violet);text-decoration:none;font-weight:600;line-height:1.4}
   @media (max-width:780px){.du-grid{grid-template-columns:1fr}}
 </style>
@@ -189,6 +204,7 @@
         <div class="card-img"><img width="800" height="320" src="/dual-use/cap-aislamiento.svg" alt="Acoustic area isolation with a Pinger array (illustration)"></div>
         <h3 data-es="Aislamiento acústico de zonas" aria-level="2">Acoustic area isolation</h3>
         <p data-es="Conjuntos de disuasores acústicos Pinger® que delimitan y protegen zonas marinas, manteniendo alejados a los animales durante operaciones de buceo y estudios acústicos. Reduce el impacto ambiental a la vez que asegura el perímetro.">Arrays of Pinger® acoustic deterrent devices define and protect marine zones — keeping animals clear during underwater diving operations and acoustic surveys. Reduces environmental impact while securing the perimeter.</p>
+        <a class="du-prod" href="/pinger/"><img src="/pinger/pinger-device.webp" width="1100" height="275" alt="Pinger® device" loading="lazy"><span data-es="Con Pinger®, nuestro disuasor acústico →">Built on Pinger®, our acoustic deterrent →</span></a>
       </div>
       <div class="card">
         <div class="card-img"><img width="800" height="320" src="/dual-use/cap-ruido.svg" alt="Underwater noise map from a sensor network (illustration)"></div>
@@ -245,13 +261,24 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="section-title" data-es="Medios propios">In-house facilities</div>
-    <div class="du-grid">
-      <div class="du-card">
-        <h4 data-es="Medios de ensayo">Test facilities</h4>
-        <p data-es="Ensayamos y validamos los equipos en nuestras propias instalaciones antes de llevarlos al mar.">We test and validate equipment in our own facilities before taking it to sea.</p>
-        <a class="du-link" href="/acoustic-tank/" data-es="Piscina acústica: calibración y ensayos bajo el agua →">Acoustic water tank: underwater calibration and testing →</a>
-        <a class="du-link" href="/cylinder/" data-es="Cilindro hidrostático: ensayos de presión de componentes y electrónica →">Hydrostatic cylinder: pressure testing of components and electronics →</a>
-      </div>
+    <p class="du-intro" data-es="Ensayamos y validamos los equipos en nuestras propias instalaciones antes de llevarlos al mar.">We test and validate equipment in our own facilities before taking it to sea.</p>
+    <div class="du-medios">
+      <a class="du-medio" href="/acoustic-tank/">
+        <div class="du-foto"><img src="/dual-use/piscina-acustica.webp" width="926" height="521" alt="Acoustic water tank at Marexi" loading="lazy"></div>
+        <div class="du-txt">
+          <h4 data-es="Piscina acústica">Acoustic water tank</h4>
+          <p data-es="Calibración acústica y ensayos bajo el agua. Aprox. <b>16 m³</b> (~16 000 litros de agua).">Acoustic calibration and underwater testing. Approx. <b>16 m³</b> (~16,000 litres of water).</p>
+          <span class="du-link" data-es="Ver la piscina acústica →">See the acoustic water tank →</span>
+        </div>
+      </a>
+      <a class="du-medio" href="/cylinder/">
+        <div class="du-foto du-contain"><img src="/cylinder/cilindro-hidrostatico.webp" width="511" height="797" alt="Hydrostatic pressure cylinder" loading="lazy"></div>
+        <div class="du-txt">
+          <h4 data-es="Cilindro hidrostático">Hydrostatic cylinder</h4>
+          <p data-es="Ensayos de presión de componentes y electrónica, con supervisión de señales en tiempo real. Presión máxima de diseño: <b>100 bar</b>.">Pressure testing of components and electronics, with real-time signal monitoring. Maximum design pressure: <b>100 bar</b>.</p>
+          <span class="du-link" data-es="Ver el cilindro hidrostático →">See the hydrostatic cylinder →</span>
+        </div>
+      </a>
     </div>
   </div>
 </section>

@@ -254,6 +254,8 @@ const REDIRECTS = {
   'marelight/info@marexi.com/': '/', 'en/marelight/info@marexi.com/': '/',
   'index.php': '/',
   'wordpress/wp-content/uploads/2017/02/CORDIS_result_189395_en.pdf': '/',
+  // 10/12/2026 (P152): PDF antiguo que Google aún tiene como 404.
+  'PDF/TEDEPAD.pdf': '/es/tedepad/',
 };
 let redirs = 0;
 for (const [from, to] of Object.entries(REDIRECTS)) {

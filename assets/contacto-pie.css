@@ -13,6 +13,8 @@
 .hf-root .hf-contact{padding:84px 0;position:relative}
 .hf-root .hf-contact-inner{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 @media(max-width:860px){.hf-root .hf-contact-inner{grid-template-columns:1fr;gap:36px}}
+.hf-root .hf-contact-inner>*,.hf-root .hf-contact-form .hf-row2>*{min-width:0}
+.hf-root .hf-contact-form select{max-width:100%}
 .hf-root .hf-contact h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px}
 .hf-root .hf-contact-info p{color:var(--muted);margin-bottom:22px}
 .hf-root .hf-contact-list{list-style:none;display:grid;gap:14px}

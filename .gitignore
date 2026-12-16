@@ -1,0 +1,9 @@
+# Archivos locales que nunca se suben (P366)
+.local/
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+_site/
+node_modules/
+# Diagramas internos: se generan en Drive (build-status.mjs), nunca en la web
+/diagrama-*.png

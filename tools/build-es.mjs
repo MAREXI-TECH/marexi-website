@@ -20,7 +20,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const outArg = process.argv.indexOf('--out');
 const OUT = path.resolve(ROOT, outArg > -1 ? process.argv[outArg + 1] : '_site');
 const SITE = 'https://marexi.com';
-const SKIP_TOP = new Set(['.git', '.github', '.local', '.claude', 'tools', 'node_modules', '_site', 'CLAUDE.md', 'CLAUDE.local.md', 'README.md']);
+const SKIP_TOP = new Set(['.git', '.github', '.gitignore', '.local', '.claude', 'tools', 'node_modules', '_site', 'CLAUDE.md', 'CLAUDE.local.md', 'README.md']);
 const NO_ES = [/^404\.html$/, /^pinger\/metstrade\//];          // páginas sin versión española
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 
